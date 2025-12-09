@@ -1,0 +1,136 @@
+:root {
+  /* Colors - Modern Nautical Palette */
+  --color-primary: #0077b6;
+  /* Ocean Blue */
+  --color-primary-dark: #023e8a;
+  /* Deep Blue for hover */
+  --color-secondary: #00b4d8;
+  /* Sky Blue */
+  --color-accent: #fca311;
+  /* Golden Yellow */
+  --color-background: #edf6f9;
+  /* Soft White/Blue tinted background */
+  --color-text: #1d3557;
+  /* Navy Text */
+  --color-white: #ffffff;
+  --color-success: #2a9d8f;
+  --color-error: #e63946;
+
+  /* Typography */
+  --font-main: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+  --font-size-base: 18px;
+  --font-size-heading: 32px;
+
+  /* Spacing */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --radius-md: 16px;
+  /* More rounded */
+  --radius-lg: 24px;
+  /* More rounded */
+
+  /* Shadows - Modern & Soft */
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-button: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #0d3554;
+  background-image: none;
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root,
+.app-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Generalized Container */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Modern Card Style */
+.card {
+  background: var(--color-white);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  width: 100%;
+  max-width: 500px;
+  transition: transform 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  /* Subtle border */
+}
+
+/* Typography Overrides */
+.title {
+  font-size: var(--font-size-heading);
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  font-weight: 800;
+  /* Bolder */
+  letter-spacing: -0.5px;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+  /* Fun shadow */
+}
+
+/* Button Reset & Base Styles */
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Specific component styles can go here if global */
+input,
+select {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--color-secondary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
+  outline: none;
+}

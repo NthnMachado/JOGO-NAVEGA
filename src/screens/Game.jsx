@@ -6,6 +6,12 @@ const Game = ({ puzzle, difficulty, onNavigate }) => {
     const [moves, setMoves] = useState(0);
     const [isWon, setIsWon] = useState(false);
     const [showPreview, setShowPreview] = useState(false);
+    const [timeLeft, setTimeLeft] = useState(() => {
+        if (difficulty === 2) return 30;
+        if (difficulty === 4) return 180;
+        return 90; // Default for 3 (Medium)
+    });
+    const [isGameOver, setIsGameOver] = useState(false);
 
     // If no puzzle selected, go back (safety)
     if (!puzzle) {
@@ -13,12 +19,31 @@ const Game = ({ puzzle, difficulty, onNavigate }) => {
         return null;
     }
 
+    React.useEffect(() => {
+        if (!isWon && !isGameOver && timeLeft > 0) {
+            const timer = setInterval(() => {
+                setTimeLeft((prev) => prev - 1);
+            }, 1000);
+            return () => clearInterval(timer);
+        } else if (timeLeft === 0) {
+            setIsGameOver(true);
+        }
+    }, [isWon, isGameOver, timeLeft]);
+
     const handleMove = () => {
-        setMoves(m => m + 1);
+        if (!isGameOver) {
+            setMoves(m => m + 1);
+        }
     };
 
     const handleWin = () => {
         setIsWon(true);
+    };
+
+    const formatTime = (seconds) => {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
     };
 
     if (isWon) {
@@ -31,8 +56,57 @@ const Game = ({ puzzle, difficulty, onNavigate }) => {
                 onReplay={() => {
                     setIsWon(false);
                     setMoves(0);
+                    setTimeLeft(difficulty === 2 ? 30 : difficulty === 4 ? 180 : 90);
+                    setIsGameOver(false);
                 }}
             />
+        );
+    }
+
+    if (isGameOver) {
+        return (
+            <div className="container">
+                <div className="card" style={{ maxWidth: '400px', textAlign: 'center' }}>
+                    <h1 style={{ color: 'var(--color-error)', fontSize: '36px', marginBottom: '10px' }}>FIM DE JOGO ⏳</h1>
+                    <p style={{ fontSize: '18px', color: '#666', marginBottom: '20px' }}>O tempo acabou. Tente ser mais rápido na próxima!</p>
+
+                    <button
+                        onClick={() => {
+                            setIsGameOver(false);
+                            setMoves(0);
+                            setTimeLeft(difficulty === 2 ? 30 : difficulty === 4 ? 180 : 90);
+                        }}
+                        style={{
+                            padding: '12px 24px',
+                            backgroundColor: 'var(--color-primary)',
+                            color: 'white',
+                            borderRadius: 'var(--radius-md)',
+                            fontWeight: 'bold',
+                            border: 'none',
+                            fontSize: '16px',
+                            marginBottom: '10px',
+                            width: '100%'
+                        }}
+                    >
+                        Tentar Novamente
+                    </button>
+                    <button
+                        onClick={() => onNavigate('menu')}
+                        style={{
+                            padding: '12px 24px',
+                            backgroundColor: '#ccc',
+                            color: '#333',
+                            borderRadius: 'var(--radius-md)',
+                            fontWeight: 'bold',
+                            border: 'none',
+                            fontSize: '16px',
+                            width: '100%'
+                        }}
+                    >
+                        Voltar ao Menu
+                    </button>
+                </div>
+            </div>
         );
     }
 
@@ -46,9 +120,10 @@ const Game = ({ puzzle, difficulty, onNavigate }) => {
                     marginBottom: '10px',
                     alignItems: 'center'
                 }}>
-                    <button onClick={() => onNavigate('difficulty')} style={{ background: 'none', color: 'var(--color-primary)', fontWeight: 'bold', border: '1px solid currentColor', padding: '5px 10px', borderRadius: '15px' }}>
-                        ← Voltar
-                    </button>
+                    {/* Top Back Button removed as requested to move it below */}
+                    <div style={{ fontWeight: 'bold', color: timeLeft < 10 ? 'var(--color-error)' : 'var(--color-primary)', fontSize: '18px' }}>
+                        ⏱ {formatTime(timeLeft)}
+                    </div>
                     <h2 style={{ fontSize: '18px', margin: 0, color: 'var(--color-text)' }}>{puzzle.title}</h2>
                     <div style={{ fontWeight: 'bold', color: 'var(--color-primary)' }}>Moves: {moves}</div>
                 </div>
@@ -78,7 +153,7 @@ const Game = ({ puzzle, difficulty, onNavigate }) => {
                     )}
                 </div>
 
-                <div style={{ marginTop: '20px', display: 'flex', gap: '20px' }}>
+                <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
                     <button
                         onMouseDown={() => setShowPreview(true)}
                         onMouseUp={() => setShowPreview(false)}
@@ -90,10 +165,29 @@ const Game = ({ puzzle, difficulty, onNavigate }) => {
                             color: 'var(--color-text)',
                             borderRadius: 'var(--radius-md)',
                             fontWeight: 'bold',
-                            boxShadow: 'var(--shadow-button)'
+                            boxShadow: 'var(--shadow-button)',
+                            border: 'none',
+                            width: '100%',
+                            cursor: 'pointer'
                         }}
                     >
-                        👁️ Espiar Imagem
+                        Espiar Imagem
+                    </button>
+
+                    <button
+                        onClick={() => onNavigate('difficulty')}
+                        style={{
+                            padding: '12px 24px',
+                            backgroundColor: '#f1f1f1',
+                            color: '#666',
+                            borderRadius: 'var(--radius-md)',
+                            fontWeight: 'bold',
+                            border: 'none',
+                            width: '100%',
+                            cursor: 'pointer'
+                        }}
+                    >
+                        Voltar
                     </button>
                 </div>
             </div>

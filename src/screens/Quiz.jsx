@@ -187,23 +187,25 @@ const Quiz = ({ onNavigate }) => {
             </div>
 
             {/* Quit Button */}
-            <button
-                onClick={() => { if (window.confirm('Sair do Quiz?')) onNavigate('menu'); }}
+            <button 
+                onClick={() => { if(window.confirm('Sair do Quiz?')) onNavigate('menu'); }}
                 style={{
                     position: 'fixed',
                     bottom: '20px',
                     left: '20px',
-                    background: 'white',
-                    padding: '10px',
-                    borderRadius: '50%',
+                    backgroundColor: 'white',
+                    color: 'var(--color-primary)',
+                    padding: '10px 20px',
+                    borderRadius: 'var(--radius-md)',
                     boxShadow: 'var(--shadow-card)',
                     border: 'none',
                     cursor: 'pointer',
-                    fontSize: '20px'
+                    fontWeight: 'bold',
+                    fontSize: '16px',
+                    zIndex: 100
                 }}
-                title="Sair"
             >
-                🏠
+                ⬅ Voltar
             </button>
         </div>
     );
